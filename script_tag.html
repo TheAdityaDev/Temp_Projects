@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Script Tag Attributes</title>
+  </head>
+  <body>
+    <!-- Simple inline script -->
+    <!-- व्याख्या: यह एक इनलाइन स्क्रिप्ट है, जो HTML फाइल के अंदर लिखा जाता है। -->
+    <script>
+      console.log("This is an inline script.");
+    </script>
+
+    <!-- External script with src attribute -->
+    <!-- व्याख्या: src वाइबहिवर एक बाहरी स्क्रिप्ट फाइल का URL निर्दिष्ट करता है। -->
+    <script src="script.js"></script>
+
+    <!-- Asynchronous script -->
+    <!-- व्याख्या: async वाइबहिवर का उपयोग करके स्क्रिप्ट को पार्सिंग के साथ साथ डाउनलोड किया जाता है और जैसे ही यह उपलब्ध होता है, इसे निष्पादित किया जाता है। -->
+    <script async src="async-script.js"></script>
+
+    <!-- Deferred script -->
+    <!-- व्याख्या: defer वाइबहिवर स्क्रिप्ट को पार्सिंग के साथ साथ डाउनलोड किया जाता है, लेकिन यह पूरी पार्सिंग के बाद निष्पादित होता है। -->
+    <script defer src="defer-script.js"></script>
+
+    <!-- Cross-origin resource sharing -->
+    <!-- व्याख्या: crossorigin वाइबहिवर का उपयोग करके एक HTTP CORS अनुरोध का मोड़ निर्दिष्ट किया जाता है। -->
+    <script crossorigin src="cross-origin-script.js"></script>
+
+    <!-- Subresource integrity check -->
+    <!-- व्याख्या: crossorigin वाइबहिवर का उपयोग करके एक HTTP CORS (Cross-Origin
+    Resource Sharing) अनुरोध का मोड़ निर्दिष्ट किया जाता है। यह सुनिश्चित करता
+    है कि स्क्रिप्ट अन्य डोमेन से सही तरीके से लोड हो सके। Subresource Integrity
+    (SRI): -->
+    <script
+      src="integrity-script.js"
+      integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Referrer policy -->
+    <!-- व्याख्या: integrity वाइबहिवर का उपयोग करके ब्राउज़र में स्क्रिप्ट की
+    अविरोधीता की जाँच की जाती है। यह सुनिश्चित करता है कि स्क्रिप्ट डाउनलोड के
+    दौरान बदला नहीं गया है। Referrer Policy: -->
+    <script
+      src="referrer-policy-script.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- व्याख्या: referrerpolicy वाइबहिवर का उपयोग करके यह निर्दिष्ट किया जाता है कि
+    स्क्रिप्ट लोड करते समय कौन-सी referrer जानकारी भेजी जाएगी। no-referrer का
+    मतलब है कि कोई referrer जानकारी नहीं भेजी जाएगी। No Module Script: -->
+    <script nomodule src="nomodule-script.js"></script>
+    <!-- व्याख्या: nomodule वाइबहिवर का उपयोग करके स्क्रिप्ट को उन ब्राउज़रों में
+    निष्पादित किया जात AI-generated answer. Please verify critical facts. -->
+
+    <!-- No module script -->
+    <!-- व्याख्या: nomodule वाइबहिवर का उपयोग करके स्क्रिप्ट को उन ब्राउज़रों में निष्पादित किया जात -->
+    <script nomodule src="nomodule-script.js"></script>
+
+    <!-- Module script -->
+    <script type="module" src="module-script.js"></script>
+    <!-- The nonce attribute in a script tag is used to enhance security by
+    allowing specific inline scripts to execute while adhering to Content
+    Security Policy (CSP) rules. Here are the key points about the nonce
+    attribute: Purpose: The nonce attribute is a cryptographic "number used
+    once" that helps Content Security Policy (CSP) determine whether a given
+    fetch will be allowed to proceed for a specific inline script or style
+    element. It ensures that the inline content was intentionally added by the
+    server and not injected by a malicious third party. Usage: To use the nonce
+    attribute, you need to generate a random, base64-encoded string of at least
+    128 bits from a cryptographically secure random number generator. This nonce
+    should be different for each page load. The nonce is then included in the
+    CSP header and in the nonce attribute of the script tag. Example: -->
+    <script nonce="EDNnf03nceIOfn39fn3e9h3sdfa">
+      console.log("Hello, world!");
+    </script>
+    <!-- CSP Header: The nonce value must also be included in the
+    Content-Security-Policy header, typically in the script-src directive:
+    Content-Security-Policy: script-src 'nonce-EDNnf03nceIOfn39fn3e9h3sdfa';
+    Security Considerations: The nonce attribute is hidden from content
+    attributes and can only be accessed via the nonce property in JavaScript.
+    This helps prevent attackers from exfiltrating nonce data. Dynamic Scripts:
+    If you are dynamically creating script tags, you can set the nonce attribute
+    programmatically: var script = document.createElement('script');
+    script.nonce = 'EDNnf03nceIOfn39fn3e9h3sdfa'; script.src =
+    'https://example.com/script.js'; document.head.appendChild(script); Best
+    Practices: Use nonces only when necessary, as they can complicate caching
+    and require dynamic generation. Consider using CSP hashes or other security
+    mechanisms if possible. By using the nonce attribute, you can maintain the
+    security benefits of CSP while allowing specific inline scripts to execute.
+    AI-generated answer. Please verify critical facts. -->
+
+    <!-- nonce वाइबहिवर क्या है? nonce वाइबहिवर का उपयोग Content Security Policy
+    (CSP) के अंतर्गत विशिष्ट इनलाइन स्क्रिप्ट या स्टाइल तत्वों को निष्पादित करने
+    के लिए किया जाता है। यह वाइबहिवर एक क्रिप्टोग्राफिक "number used once" (केवल
+    एक बार इस्तेमाल होने वाली संख्या) होता है जो सुनिश्चित करता है कि इनलाइन
+    संतति या स्टाइल को निष्पादित करने की अनुमति दी जानी चाहिए। उपयोग निर्धारण:
+    nonce के लिए आपको एक यादृच्छिक, base64-endcode स्ट्रिंग लेनी होती है जो कम
+    से कम 128 बिट की हो। यह स्ट्रिंग क्रिप्टोग्राफिक रूप से सुरक्षित रैंडम नंबर
+    जनरेटर से उत्पन्न होनी चाहिए। यह नंबर प्रत्येक पेज लोड के लिए अलग होना
+    चाहिए। HTML में उपयोग: -->
+    <script nonce="EDNnf03nceIOfn39fn3e9h3sdfa">
+      console.log("Hello, world!");
+    </script>
+    <!-- CSP हेडर: nonce स्ट्रिंग को Content-Security-Policy हेडर में भी शामिल करना
+    जरूरी होता है, आमतौर पर script-src निर्देशिका में: Content-Security-Policy:
+    script-src 'nonce-EDNnf03nceIOfn39fn3e9h3sdfa'; सुरक्षा विचार nonce वाइबहिवर
+    इनलाइन स्क्रिप्ट या स्टाइल तत्वों को निष्पादित करने की अनुमति देता है, लेकिन
+    इसे केवल तब इस्तेमाल करें जब यह आवश्यक हो। nonce का मान प्रत्येक पेज लोड के
+    लिए अलग होना चाहिए ताकि यह सुरक्षित रहे। nonce वाइबहिवर को जावास्क्रिप्ट में
+    एक संपत्ति के रूप में ही एक्सेस AI-generated answer. Please verify critical
+    facts. -->
+  </body>
+</html>

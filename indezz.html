@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Discover my work and a bit about me.</p>
+        <a href="#about" class="btn">Learn More</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna quis,
+            accumsan diam.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="gallery">
+            <img src="project1.jpg" alt="Project 1">
+            <img src="project2.jpg" alt="Project 2">
+            <img src="project3.jpg" alt="Project 3">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <form>
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Message"></textarea>
+            <button>Send</button>
+        </form>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2023 My Portfolio. All Rights Reserved.</p>
+    </footer>
+    <style>
+        body, html {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth; /* For smooth scrolling */
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 1em;
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #ccc;
+}
+
+#hero {
+    background-image: linear-gradient(to bottom, #87CEEB, #add8e6);
+    color: white;
+    padding: 5em;
+    text-align: center;
+}
+
+.btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 0.5em 1em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #444;
+}
+
+section {
+    padding: 2em;
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 30%;
+    margin: 1em;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    padding: 0.5em;
+    text-align: center;
+    clear: both;
+}
+
+/* Basic Form Styling */
+#contact form {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#contact input, #contact textarea {
+    padding: 0.5em;
+    margin-bottom: 0.5em;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+#contact button {
+    background-color: #333;
+    color: white;
+    padding: 0.5em 1em;
+    border: none;
+    cursor: pointer;
+}
+
+#contact button:hover {
+    background-color: #444;
+}
+
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+                const form = document.querySelector('#contact form');
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault(); // Prevents default form submission behavior
+                    alert("Form submitted successfully! (Demo - No backend connected)");
+                    // TO DO: Add backend integration for form submission
+                });
+
+                // Placeholder for more interactivity (e.g., animations, responsive elements)
+                console.log("Document loaded. Ready for more JavaScript magic!");
+
+                // Example: Smooth scrolling for navigation links
+                const navLinks = document.querySelectorAll('header nav a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function () {
+                        const sectionId = link.getAttribute('href');
+                        document.querySelector(sectionId).scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+            });
+
+    </script>
+</body>
+
+</html>

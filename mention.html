@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mention Feature</title>
+    <style>
+        .mention-list {
+            border: 1px solid #ccc;
+            max-height: 100px;
+            overflow-y: auto;
+            position: absolute;
+            background-color: white;
+            width: 200px;
+            display: none;
+        }
+
+        .mention-item {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .mention-item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <label for="message-input">Enter your message:</label>
+        <textarea id="message-input" rows="4" cols="50"></textarea>
+        <div id="mention-list" class="mention-list"></div>
+        <div id="pin-message" style="margin-top: 20px;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

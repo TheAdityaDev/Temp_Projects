@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <section></section>
+
+    <style>
+        section{
+            --display-image : 400px;
+            height: var(--display-image);
+            width: var(--display-image);
+            position: relative;
+            background: url("car.png") no-repeat ;
+            overflow: hidden;
+        }
+        section::before{
+            content: "";
+            --display-image : 600px;
+            height: var(--display-image);
+            width: var(--display-image);
+            mix-blend-mode: screen;
+            position: absolute;
+            background: url("ink.png") no-repeat;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="card-container"></div>
+
+    <script>
+      const container = document.getElementById("card-container");
+      let cardCount = 0;
+      const batchSize = 20;
+
+      function createCard(num) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = `Card ${num}`;
+        card.style = "padding: 10px; margin: 10px; border: 1px solid #ccc;";
+        return card;
+      }
+
+      function loadCards() {
+        for (let i = 0; i < batchSize; i++) {
+          cardCount++;
+          container.appendChild(createCard(cardCount));
+        }
+      }
+
+      function handleScroll() {
+        if (
+          window.innerHeight + window.scrollY >=
+          document.body.offsetHeight - 50
+        ) {
+          loadCards();
+        }
+      }
+
+      // Initial load
+      loadCards();
+      window.addEventListener("scroll", handleScroll);
+    </script>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+      }
+      .card {
+        background: #f9f9f9;
+      }
+    </style>
+  </body>
+</html>
